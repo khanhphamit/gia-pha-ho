@@ -1,0 +1,30 @@
+.button-custom {
+    border-radius: 5px;
+    border-color: transparent;
+    cursor: pointer;
+
+    &:hover {
+        opacity: 0.8;
+    }
+    &--primary {
+        color: white;
+        background-color: green;   
+    }
+
+    &--secondary {
+        color: white;
+        background-color: orange;
+    }
+    
+    &-size {
+        &-large {
+            height: 50px;
+        }
+        &-medium {
+            height: 40px;
+        }
+        &-small {
+            height: 30px;
+        }
+    }
+}

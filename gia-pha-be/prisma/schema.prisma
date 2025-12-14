@@ -1,0 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Person {
+  id        Int     @id @default(autoincrement())
+  nodeId    String  @unique
+  firstName String
+  sex       Int     // 1 = Nam, 0 = Nữ
+  generation Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Mối quan hệ cha-con
+  children  Person[]  @relation("ParentChild")
+  parent    Person?   @relation("ParentChild", fields: [parentId], references: [id], onDelete: SetNull)
+  parentId  Int?
+}
+
+model Edge {
+  id        Int     @id @default(autoincrement())
+  source    String
+  target    String
+  createdAt DateTime @default(now())
+  
+  @@unique([source, target])
+}

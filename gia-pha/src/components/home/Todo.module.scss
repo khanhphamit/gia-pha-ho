@@ -1,0 +1,17 @@
+.todoItem {
+    display: flex;
+    gap: 10px;
+}
+
+.tabs {
+    display: flex;
+    
+    .tabItem {
+        border-radius: 5px;
+
+        &.active {
+            color: red;
+            background: yellow;
+        }
+    }
+}
